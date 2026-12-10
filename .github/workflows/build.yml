@@ -57,4 +57,8 @@ jobs:
         run: |
           $installers = Get-ChildItem -Path release -Filter '*.exe' | ForEach-Object { $_.FullName }
           if (-not $installers) { throw 'No Windows installer was produced.' }
-          gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --latest
+          if ($env:GITHUB_REF_NAME -match '-(alpha|beta|rc)([.-]|$)') {
+            gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --prerelease
+          } else {
+            gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --latest
+          }
