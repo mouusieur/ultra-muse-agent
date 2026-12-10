@@ -1,0 +1,43 @@
+# Journal d’auto-évaluation
+
+## Itération 1 — cadrage & premier socle
+
+- Constat : le dépôt initial ne contenait qu’un `README.md`; l’installateur et le runtime agent n’existaient pas.
+- Recherche ciblée : Hermes Desktop, Goose, OpenHands, MCP, Agent Skills, Ollama, LM Studio, llama.cpp, Electron Security et NSIS.
+- Décision : le seul mode « sans clé / sans quota API » défendable comme promesse est l’inférence locale. Pas de scraping exhaustif ni d’API cloud gratuite codée en dur.
+- Livré : shell desktop, provider loopback, tâches bornées, rôles Ultra, outils workspace, confirmations, MCP STDIO, compétences, recherche GitHub publique, UI et workflow Windows.
+
+## Itération 2 — revue sécurité/robustesse
+
+Problèmes relevés puis corrigés :
+
+- Les endpoints modèles sont restreints au loopback, les requêtes ne suivent pas les redirections et ne sont pas mises en cache.
+- L’IPC n’accepte que l’origine Vite configurée en développement ou le `index.html` renderer exact du paquet.
+- Le chemin workspace résout les liens symboliques pour la lecture, refuse leurs sorties et refuse les écritures qui traversent un symlink; `.git` et noms de secrets sont filtrés côté outils fichier.
+- Le shell n’hérite que d’un environnement réduit, a une durée maximale, démarre dans le workspace et attend une approbation.
+- Les tools MCP demandent une approbation individuellement; leur handshake et leurs appels sont bornés.
+- Les sorties d’outils sont traitées comme non fiables; les résultats et approbations sont visibles.
+- Les sessions récentes sont persistées localement avec une taille bornée; le markdown d’agent est rendu sans HTML brut.
+- Les dépendances de test ont été actualisées après `npm audit`; les vulnérabilités restantes de la chaîne electron-builder sont des dépendances de build, à réévaluer avant distribution.
+
+## Preuves exécutées dans cet environnement
+
+- `npm test` — 12 tests passés dans 4 fichiers (endpoints loopback/redirect, garde de chemins/symlinks, validation IPC renderer et bornes des sessions).
+- `npm run typecheck` — passé.
+- `npm run build` — passé pour les artefacts Electron/Vite (main, preload, renderer).
+- `npm run preview:ui` — serveur Vite actif sur le port 4173; un `curl` local a reçu HTTP 200. Aucun Chromium/Firefox n’est installé ici : l’interface n’a pas été inspectée visuellement dans cette session.
+- `npm audit --omit=dev` — 0 vulnérabilité dans l’arbre de dépendances runtime. L’audit complet signale encore 12 vulnérabilités dans la chaîne de build Electron (11 modérées, 1 élevée); aucune mise à jour majeure forcée n’a été appliquée.
+- Non exécuté : démarrage Electron natif et packaging Windows; l’environnement est Linux et le binaire Electron n’a pas été téléchargé. Le `.exe` doit être produit par le runner `windows-latest` de GitHub Actions.
+
+## Score actuel — alpha de cette branche, pas release finale
+
+| Domaine | Score provisoire | Pourquoi / prochaine preuve |
+|---|---:|---|
+| UX/UI | 7.5/10 | Direction visuelle cohérente, responsive et états de session; pas de navigateur graphique pour une revue visuelle, ni test utilisateur, explorateur, diff/rollback ou preview serveur. |
+| Architecture | 8/10 | Main/preload/renderer séparés, provider abstrait, agent borné, MCP; Ultra partage un modèle et le runtime isolé est à faire. |
+| Sécurité | 7/10 | Garde-fous applicatifs, approvals, protection renderer/redirects; le shell et MCP restent des processus hôte sans sandbox noyau. Bloquant avant un agent autonome sûr. |
+| Tests/build | 8/10 | 12 tests unitaires, typecheck et build Vite passés; pas de test MCP/provider bout-en-bout, démarrage Electron ni intégration réelle. |
+| Distribution | 6/10 | NSIS et CI configurés, mais aucun `.exe` construit, signé ou installé en VM dans ce tour. |
+| Documentation/recherche | 9/10 | Sources officielles, limites des offres sans clé, plan et prompt maître; quotas/licences à revalider à chaque release. |
+
+**Conclusion honnête :** la moyenne de preuve n’atteint pas 9/10. Plutôt que de maquiller le score, cette branche est livrée comme fondation Alpha et la checklist P2/P6 du plan produit reste un gate avant une vraie version publique. La prochaine itération doit prioriser le sandbox Windows/Linux et une validation `.exe` sur runner/VM réel.

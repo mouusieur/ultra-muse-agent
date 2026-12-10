@@ -1,0 +1,58 @@
+name: Build desktop
+
+on:
+  push:
+    branches: [main, 'arena/**']
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test
+        run: npm test
+      - name: Build NSIS installers
+        run: npm run dist:win
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultra-muse-agent-windows-${{ github.sha }}
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test-and-package-windows
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ultra-muse-agent-windows-${{ github.sha }}
+          path: release
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $installers = Get-ChildItem -Path release -Filter '*.exe' | ForEach-Object { $_.FullName }
+          if (-not $installers) { throw 'No Windows installer was produced.' }
+          gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --latest
