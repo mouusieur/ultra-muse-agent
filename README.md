@@ -7,7 +7,7 @@ Interface sombre, tâches visibles, outils concrets et confirmation avant les ac
 
 > **État : alpha technique** — le build CI Windows x64 a produit un installeur NSIS, mais aucune GitHub Release publique ne l’attache encore. Le paquet n’est pas signé et n’a pas été installé/lancé en VM propre. Ne présentez pas cette version comme un agent « illimité » ou prêt pour une exécution autonome sans supervision.
 
-[![Build desktop](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml/badge.svg)](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml) · [Téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases/latest) · [Plan produit](docs/PLAN-PRODUIT.md) · [Recherche](docs/RECHERCHE.md) · [Architecture & sécurité](docs/ARCHITECTURE.md)
+[![Build desktop](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml/badge.svg)](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml) · [Téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases) · [Plan produit](docs/PLAN-PRODUIT.md) · [Recherche](docs/RECHERCHE.md) · [Architecture & sécurité](docs/ARCHITECTURE.md)
 
 ## Présentation
 
