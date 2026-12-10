@@ -5,7 +5,7 @@
 **Un atelier de travail local-first pour planifier, construire et vérifier dans vos projets.**
 Interface sombre, tâches visibles, outils concrets et confirmation avant les actions sensibles.
 
-> **État : alpha technique** — le build CI Windows x64 a produit un installeur NSIS. La publication de `v0.1.0-alpha.1` a échoué à l’étape Release : aucun téléchargement permanent n’est donc disponible pour l’instant. Le binaire n’est pas signé et n’a pas été installé/lancé en VM propre. Ne présentez pas cette version comme un agent « illimité » ou prêt pour une exécution autonome sans supervision.
+> **État : alpha technique** — la préversion [`v0.1.0-alpha.2`](https://github.com/mouusieur/ultra-muse-agent/releases/tag/v0.1.0-alpha.2) est publiée avec un installeur NSIS Windows x64. La précédente `v0.1.0-alpha.1` avait échoué à la publication; le workflow corrigé a depuis passé le packaging et la publication. Le binaire n’est pas signé et n’a pas été installé/lancé sur une VM Windows propre. Ne présentez pas cette version comme un agent « illimité » ou prêt pour une exécution autonome sans supervision.
 
 [![Build desktop](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml/badge.svg)](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml) · [Téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases) · [Plan produit](docs/PLAN-PRODUIT.md) · [Recherche](docs/RECHERCHE.md) · [Architecture & sécurité](docs/ARCHITECTURE.md)
 
@@ -23,9 +23,9 @@ Ultra Muse est une application de bureau pour travailler dans un dossier que vou
 
 ### Télécharger
 
-**[Voir les versions et téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases)**
+**[Télécharger Ultra Muse Agent v0.1.0-alpha.2 pour Windows x64 (.exe)](https://github.com/mouusieur/ultra-muse-agent/releases/download/v0.1.0-alpha.2/Ultra-Muse-Agent-0.1.0-win-x64.exe)** · [Notes de version et autres téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases)
 
-Les releases et leurs pièces jointes n’apparaîtront qu’après production par le workflow Windows puis publication d’un tag de version `v*`. Tant qu’aucune release n’existe, le lien ne fournit pas de binaire. L’installeur généré n’est pas signé faute de certificat; Windows SmartScreen peut afficher un avertissement.
+Cette préversion a été publiée après réussite de la CI Windows x64 et du job de publication GitHub Release. L’installeur n’est pas signé faute de certificat; Windows SmartScreen peut afficher un avertissement. L’installation et le lancement restent à vérifier sur une VM Windows propre.
 
 ## Modèles gratuits sans clé : ce qui est réellement garanti
 
@@ -97,7 +97,7 @@ npm run typecheck
 npm run build
 ```
 
-Le journal de vérification et les scores honnêtes de cette alpha sont dans [docs/QUALITY-LOG.md](docs/QUALITY-LOG.md). Le packaging NSIS x64 a réussi dans GitHub Actions; l’installation et le lancement restent à valider sur VM Windows propre. Le binaire n’est pas signé.
+Le journal de vérification et les scores honnêtes de cette alpha sont dans [docs/QUALITY-LOG.md](docs/QUALITY-LOG.md). La release `v0.1.0-alpha.2` a passé tests, build, packaging NSIS x64 et publication dans GitHub Actions; l’installation et le lancement restent à valider sur VM Windows propre. Le binaire n’est pas signé.
 
 ## Feuille de route & prompt maître
 
