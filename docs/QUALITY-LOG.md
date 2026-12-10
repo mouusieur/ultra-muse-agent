@@ -17,7 +17,9 @@ Problèmes relevés puis corrigés :
 - Le shell n’hérite que d’un environnement réduit, a une durée maximale, démarre dans le workspace et attend une approbation.
 - Les tools MCP demandent une approbation individuellement; leur handshake et leurs appels sont bornés.
 - Les sorties d’outils sont traitées comme non fiables; les résultats et approbations sont visibles.
-- Les sessions récentes sont persistées localement avec une taille bornée; le markdown d’agent est rendu sans HTML brut.
+- Les sessions récentes sont persistées localement (8 × 16 messages maximum, texte borné); le markdown d’agent est rendu sans HTML brut.
+- Le premier runner Windows a révélé une différence de chemin 8.3 (`RUNNER~1` / `runneradmin`) dans une assertion de test; les fixtures comparent maintenant les chemins canonisés via `realpath`.
+- Les actions GitHub externes du workflow sont épinglées sur leurs SHA de release (checkout, setup-node, upload/download artifact).
 - Les dépendances de test ont été actualisées après `npm audit`; les vulnérabilités restantes de la chaîne electron-builder sont des dépendances de build, à réévaluer avant distribution.
 
 ## Preuves exécutées dans cet environnement

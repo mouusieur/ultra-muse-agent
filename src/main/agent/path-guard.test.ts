@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { resolveWorkspacePath } from './path-guard'
@@ -20,7 +20,7 @@ async function setup(): Promise<{ root: string; outside: string }> {
   await writeFile(path.join(root, '.env.example'), 'safe example')
   await writeFile(path.join(root, '.env.local'), 'secret')
   await writeFile(path.join(outside, 'private.txt'), 'outside')
-  return { root, outside }
+  return { root: await realpath(root), outside: await realpath(outside) }
 }
 
 describe('workspace path boundary', () => {
