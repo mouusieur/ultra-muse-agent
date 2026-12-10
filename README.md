@@ -5,7 +5,7 @@
 **Un atelier de travail local-first pour planifier, construire et vérifier dans vos projets.**
 Interface sombre, tâches visibles, outils concrets et confirmation avant les actions sensibles.
 
-> **État : alpha technique** — le build CI Windows x64 a produit un installeur NSIS, mais aucune GitHub Release publique ne l’attache encore. Le paquet n’est pas signé et n’a pas été installé/lancé en VM propre. Ne présentez pas cette version comme un agent « illimité » ou prêt pour une exécution autonome sans supervision.
+> **État : alpha technique** — le build CI Windows x64 a produit un installeur NSIS. La publication de `v0.1.0-alpha.1` a échoué à l’étape Release : aucun téléchargement permanent n’est donc disponible pour l’instant. Le binaire n’est pas signé et n’a pas été installé/lancé en VM propre. Ne présentez pas cette version comme un agent « illimité » ou prêt pour une exécution autonome sans supervision.
 
 [![Build desktop](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml/badge.svg)](https://github.com/mouusieur/ultra-muse-agent/actions/workflows/build.yml) · [Téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases) · [Plan produit](docs/PLAN-PRODUIT.md) · [Recherche](docs/RECHERCHE.md) · [Architecture & sécurité](docs/ARCHITECTURE.md)
 
@@ -23,7 +23,7 @@ Ultra Muse est une application de bureau pour travailler dans un dossier que vou
 
 ### Télécharger
 
-**[Voir les versions et téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases/latest)**
+**[Voir les versions et téléchargements](https://github.com/mouusieur/ultra-muse-agent/releases)**
 
 Les releases et leurs pièces jointes n’apparaîtront qu’après production par le workflow Windows puis publication d’un tag de version `v*`. Tant qu’aucune release n’existe, le lien ne fournit pas de binaire. L’installeur généré n’est pas signé faute de certificat; Windows SmartScreen peut afficher un avertissement.
 

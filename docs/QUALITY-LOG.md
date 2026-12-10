@@ -31,6 +31,7 @@ Problèmes relevés puis corrigés :
 - `npm audit --omit=dev` — 0 vulnérabilité dans l’arbre de dépendances runtime. L’audit complet signale encore 12 vulnérabilités dans la chaîne de build Electron (11 modérées, 1 élevée); aucune mise à jour majeure forcée n’a été appliquée.
 - Première CI Windows : un test de chemin échouait à cause de l’alias 8.3; correction appliquée et tests Windows passés. Une seconde tentative a encore échoué au packaging multi-architecture; les logs détaillés sont hébergés hors des domaines accessibles depuis ce sandbox, donc la cause exacte reste inconnue.
 - CI Windows x64 isolée, run [48661730687](https://github.com/mouusieur/ultra-muse-agent/actions/runs/48661730687) : tests, build desktop, packaging NSIS x64 et upload d’artefact réussis. L’artefact Actions est temporaire (14 jours), non signé et pas encore une GitHub Release.
+- Le tag `v0.1.0-alpha.1` a aussi généré le `.exe`, mais son job `publish-release` a échoué; aucun Release permanent n’a été créé. Les logs détaillés ne sont pas accessibles depuis ce sandbox, donc la cause n’est pas affirmée. Le workflow de publication est déplacé sur Ubuntu et reçoit maintenant explicitement `GH_REPO`/`--repo`; cette correction reste à valider sur un nouveau tag.
 - Non exécuté localement : démarrage Electron natif ni installation/lancement du `.exe` sur VM Windows propre; l’environnement local est Linux.
 
 ## Score actuel — alpha de cette branche, pas release finale
