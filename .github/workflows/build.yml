@@ -41,7 +41,7 @@ jobs:
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test-and-package-windows
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
@@ -53,12 +53,17 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: pwsh
+          GH_REPO: ${{ github.repository }}
+        shell: bash
         run: |
-          $installers = Get-ChildItem -Path release -Filter '*.exe' | ForEach-Object { $_.FullName }
-          if (-not $installers) { throw 'No Windows installer was produced.' }
-          if ($env:GITHUB_REF_NAME -match '-(alpha|beta|rc)([.-]|$)') {
-            gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --prerelease
-          } else {
-            gh release create $env:GITHUB_REF_NAME $installers --target $env:GITHUB_SHA --generate-notes --latest
-          }
+          shopt -s nullglob
+          installers=(release/*.exe)
+          if ((${#installers[@]} == 0)); then
+            echo '::error::No Windows installer was produced.'
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_NAME" =~ -(alpha|beta|rc)([.-]|$) ]]; then
+            gh release create "$GITHUB_REF_NAME" "${installers[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes --prerelease
+          else
+            gh release create "$GITHUB_REF_NAME" "${installers[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes --latest
+          fi
