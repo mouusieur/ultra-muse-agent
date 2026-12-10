@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+out/
+release/
+dist/
+coverage/
+
+# local app data and secrets
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
