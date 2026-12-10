@@ -73,7 +73,7 @@ npm test
 npm run dist:win
 ```
 
-Les artefacts NSIS sont écrits dans `release/`. L’assistant d’installation permet de choisir un dossier, installe par utilisateur et crée les raccourcis Menu Démarrer/Bureau. Les animations de produit vivent dans l’application; l’installateur utilise l’assistant NSIS standard. La CI Windows publie aussi un artefact de build pour les commits de branche; un tag `v*` crée une GitHub Release avec les `.exe`.
+Le script produit l’installeur x64. Un script expérimental distinct est disponible pour Windows ARM64 (`npm run dist:win:arm64`), non encore validé par la CI. Les artefacts NSIS sont écrits dans `release/`. L’assistant d’installation permet de choisir un dossier, installe par utilisateur et crée les raccourcis Menu Démarrer/Bureau. Les animations de produit vivent dans l’application; l’installateur utilise l’assistant NSIS standard. La CI Windows publie aussi un artefact de build pour les commits de branche; un tag `v*` crée une GitHub Release avec les `.exe`.
 
 Autres plateformes, lorsque testées localement : `npm run dist:linux` et `npm run dist` sur macOS.
 

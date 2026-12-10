@@ -61,4 +61,4 @@ Input validé
 
 ## Distribution
 
-`electron-vite` construit les processus main/preload/renderer; `electron-builder` crée l’installeur NSIS Windows assisté, installation utilisateur sans élévation par défaut, raccourcis Start/Desktop et choix de dossier. GitHub Actions compile x64/ARM64 et attache les fichiers à une release créée sur tag `v*`. La signature de code n’est pas configurée; SmartScreen peut donc afficher un avertissement. Aucun installeur Windows n’a été exécuté dans l’environnement Linux de développement.
+`electron-vite` construit les processus main/preload/renderer; `electron-builder` crée l’installeur NSIS Windows x64 assisté, installation utilisateur sans élévation par défaut, raccourcis Start/Desktop et choix de dossier. GitHub Actions compile d’abord x64 et attache les fichiers à une release créée sur tag `v*`; ARM64 reste un build manuel (`npm run dist:win:arm64`) non validé par CI à ce stade. La signature de code n’est pas configurée; SmartScreen peut donc afficher un avertissement. Aucun installeur Windows n’a été exécuté dans l’environnement Linux de développement.

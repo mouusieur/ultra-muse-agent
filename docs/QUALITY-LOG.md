@@ -29,7 +29,9 @@ Problèmes relevés puis corrigés :
 - `npm run build` — passé pour les artefacts Electron/Vite (main, preload, renderer).
 - `npm run preview:ui` — serveur Vite actif sur le port 4173; un `curl` local a reçu HTTP 200. Aucun Chromium/Firefox n’est installé ici : l’interface n’a pas été inspectée visuellement dans cette session.
 - `npm audit --omit=dev` — 0 vulnérabilité dans l’arbre de dépendances runtime. L’audit complet signale encore 12 vulnérabilités dans la chaîne de build Electron (11 modérées, 1 élevée); aucune mise à jour majeure forcée n’a été appliquée.
-- Non exécuté : démarrage Electron natif et packaging Windows; l’environnement est Linux et le binaire Electron n’a pas été téléchargé. Le `.exe` doit être produit par le runner `windows-latest` de GitHub Actions.
+- Première CI Windows : tests corrigés puis passés; l’étape de packaging NSIS a échoué. Les logs détaillés sont hébergés sur un domaine de résultats GitHub non accessible depuis le réseau de ce sandbox, donc la cause n’a pas pu être récupérée via `gh`.
+- Tentative suivante isolée sur Windows x64 et build/package séparés : en attente de validation.
+- Non exécuté localement : démarrage Electron natif et packaging Windows; l’environnement est Linux et le binaire Electron n’a pas été téléchargé.
 
 ## Score actuel — alpha de cette branche, pas release finale
 
